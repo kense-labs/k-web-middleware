@@ -1,0 +1,8 @@
+{
+  "scope": "请求链依次检查认证状态、正文上限与路由，错误短路并保留执行序列。预设三个处理步骤。",
+  "domain": "认证、路由存在性和请求大小与上限的组合，终止后不可继续处理。",
+  "mutant": [
+    "    if c.step == 2 && (c.bytes < 0 || c.bytes > c.limit) { c.status = 413; }",
+    "    if c.step == 2 && (c.bytes < 0 || c.bytes >= c.limit) { c.status = 413; }"
+  ]
+}
