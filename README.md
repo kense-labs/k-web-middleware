@@ -1,9 +1,20 @@
 # k-web-middleware
 
-**规划中 · Planned** · K0442 · P1 · [MIT](LICENSE)
+K 语言的请求处理链库。**实验性实现** · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
-K 语言的请求处理链库，属于「网络服务 / 服务框架」。当前提供设计和验收计划，尚无可导入实现或已通过的测试。
+请求链依次检查认证状态、正文上限与路由，错误短路并保留执行序列。预设三个处理步骤。
 
-[独立设计](DESIGN.md) · [接口规划](API.md) · [验收用例](ACCEPTANCE.md) · [同领域清单](https://github.com/kense-labs/kense/tree/main/ecosystem/tracks/web.md) · [生态主仓库](https://github.com/kense-labs/kense/tree/main/ecosystem)
+## 使用
 
-This is a proposed K library. No runtime or release is available yet.
+```k
+import web_middleware from "kense-labs/k-web-middleware@main";
+```
+
+[实际接口](web_middleware.k) · [端到端调用示例](tests/e2e.k) · [有限域验证与反例](verification/README.md)
+
+```sh
+k run tests/e2e.k
+k run verification/model.k
+```
+
+验证域为认证、路由存在性和请求大小与上限的组合，终止后不可继续处理。 [原始设计](DESIGN.md)、[接口提案](API.md)与[验收规划](ACCEPTANCE.md)用于追踪后续工作，未覆盖的能力不计为已实现。
